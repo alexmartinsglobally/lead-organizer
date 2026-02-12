@@ -6,11 +6,7 @@
     <title>Facility Registration</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -31,18 +27,9 @@
             width: 100%;
         }
 
-        h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-            text-align: center;
-        }
+        h1 { color: #667eea; margin-bottom: 10px; text-align: center; }
 
-        .mode-selector {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            justify-content: center;
-        }
+        .mode-selector { display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; }
 
         .mode-btn {
             padding: 12px 30px;
@@ -56,14 +43,8 @@
             transition: all 0.3s;
         }
 
-        .mode-btn.active {
-            background: #667eea;
-            color: white;
-        }
-
-        .mode-btn:hover {
-            transform: scale(1.05);
-        }
+        .mode-btn.active { background: #667eea; color: white; }
+        .mode-btn:hover { transform: scale(1.05); }
 
         .contador {
             text-align: center;
@@ -84,26 +65,13 @@
             border-left: 4px solid #667eea;
         }
 
-        .ultimo-contato strong {
-            color: #667eea;
-        }
+        .ultimo-contato strong { color: #667eea; }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+        .form-group { margin-bottom: 15px; }
 
-        .form-row {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
+        .form-row { display: flex; gap: 10px; align-items: center; }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #333;
-            font-weight: 500;
-        }
+        label { display: block; margin-bottom: 5px; color: #333; font-weight: 500; }
 
         input[type="text"] {
             width: 100%;
@@ -114,20 +82,9 @@
             transition: border-color 0.3s;
         }
 
-        .form-row input[type="text"] {
-            flex: 1;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
+        .form-row input[type="text"] { flex: 1; }
+        input[type="text"]:focus { outline: none; border-color: #667eea; }
+        input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
 
         .checkbox-label {
             display: flex;
@@ -151,35 +108,17 @@
             margin-top: 10px;
         }
 
-        button:hover {
-            background: #5568d3;
-        }
+        button:hover { background: #5568d3; }
+        button:active { transform: scale(0.98); }
 
-        button:active {
-            transform: scale(0.98);
-        }
+        .btn-download { background: #28a745; }
+        .btn-download:hover { background: #218838; }
 
-        .btn-download {
-            background: #28a745;
-        }
+        .btn-sheets { background: #0f9d58; }
+        .btn-sheets:hover { background: #0d8547; }
 
-        .btn-download:hover {
-            background: #218838;
-        }
-
-        .btn-sheets {
-            background: #0f9d58;
-            animation: pulse 1s infinite;
-        }
-
-        .btn-sheets:hover {
-            background: #0d8547;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
+        .btn-new-session { background: #dc3545; }
+        .btn-new-session:hover { background: #c82333; }
 
         .mensagem {
             text-align: center;
@@ -189,35 +128,12 @@
             font-weight: bold;
         }
 
-        .sucesso {
-            background: #d4edda;
-            color: #155724;
-        }
+        .sucesso { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .aviso { background: #fff3cd; color: #856404; }
+        .erro { background: #f8d7da; color: #721c24; }
 
-        .info {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-
-        .aviso {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .erro {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
-        .disabled {
-            opacity: 0.5;
-        }
-
-        .hint {
-            font-size: 12px;
-            color: #666;
-            margin-top: 3px;
-        }
+        .hint { font-size: 12px; color: #666; margin-top: 3px; }
 
         .config-section {
             background: #f8f9fa;
@@ -227,24 +143,27 @@
             border: 2px solid #dee2e6;
         }
 
-        .config-section h3 {
+        .config-section h3 { color: #667eea; margin-bottom: 10px; font-size: 16px; }
+
+        .toggle-config { background: #6c757d; font-size: 14px; padding: 10px; }
+        .toggle-config:hover { background: #5a6268; }
+
+        .hidden { display: none; }
+
+        /* Export panel — always visible after first lead */
+        .export-panel {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .export-panel h3 {
             color: #667eea;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-
-        .toggle-config {
-            background: #6c757d;
-            font-size: 14px;
-            padding: 10px;
-        }
-
-        .toggle-config:hover {
-            background: #5a6268;
-        }
-
-        .hidden {
-            display: none;
+            margin-bottom: 12px;
+            font-size: 15px;
+            text-align: center;
         }
 
         .button-group {
@@ -253,40 +172,63 @@
             gap: 10px;
         }
 
-        .button-group button {
-            margin-top: 0;
+        .button-group button { margin-top: 0; font-size: 14px; padding: 12px; }
+
+        .session-locked {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 10px 15px;
+            text-align: center;
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Facility Registration</h1>
-        
+        <h1>Lead Organizer</h1>
+
         <div class="mode-selector">
-            <button class="mode-btn active" onclick="setMode('test')">Test (1 contact)</button>
-            <button class="mode-btn" onclick="setMode('full')">Full (10 contacts)</button>
+            <button class="mode-btn active" onclick="setMode('test', this)">Test (1 contact)</button>
+            <button class="mode-btn" onclick="setMode('full', this)">Full (10 contacts)</button>
         </div>
 
-        <button class="toggle-config" onclick="toggleConfig()">Google Sheets Settings</button>
-        
+        <button class="toggle-config" onclick="toggleConfig()">⚙ Google Sheets Settings</button>
+
         <div id="configSection" class="config-section hidden">
             <h3>Google Sheets Configuration</h3>
             <div class="form-group">
                 <label for="sheetUrl">Google Sheets URL *</label>
                 <input type="text" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit">
                 <div class="hint">1. Create a Google Sheet</div>
-                <div class="hint">2. Click Share - Anyone with link can edit</div>
-                <div class="hint">3. Copy and paste the URL here</div>
+                <div class="hint">2. Click Share → Anyone with link can edit</div>
+                <div class="hint">3. Paste the URL here</div>
             </div>
             <button onclick="saveConfig()">Save Configuration</button>
         </div>
 
         <div class="contador">
-            <div>Facilities: <span id="contador">0</span>/<span id="maxContatos">1</span></div>
+            Facilities: <span id="contador">0</span>/<span id="maxContatos">1</span>
         </div>
 
         <div id="ultimoContato" class="ultimo-contato" style="display: none;">
             <strong>Last added:</strong> <span id="nomeUltimo"></span>
+        </div>
+
+        <!-- Export panel: hidden until first lead is added -->
+        <div id="exportPanel" class="export-panel hidden">
+            <h3>📤 Export your leads</h3>
+            <div class="button-group">
+                <button class="btn-sheets" onclick="sendToSheets()">📋 Copy for Sheets</button>
+                <button class="btn-download" onclick="downloadExcel()">⬇ Download Excel</button>
+            </div>
+            <button class="btn-new-session" style="margin-top:10px; font-size:14px; padding:12px;" onclick="newSession()">🔄 New Session</button>
+        </div>
+
+        <div id="sessionLocked" class="session-locked hidden">
+            ✅ Session complete! Export your data above, then start a new session.
         </div>
 
         <form id="formContato">
@@ -299,10 +241,7 @@
                 <label for="facilityType">Facility type</label>
                 <div class="form-row">
                     <input type="text" id="facilityType" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="facilityTypeNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="facilityTypeNone"> none</label>
                 </div>
             </div>
 
@@ -310,10 +249,7 @@
                 <label for="cityState">City & State</label>
                 <div class="form-row">
                     <input type="text" id="cityState" autocomplete="off" placeholder="City, State">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="cityStateNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="cityStateNone"> none</label>
                 </div>
             </div>
 
@@ -321,10 +257,7 @@
                 <label for="website">Website</label>
                 <div class="form-row">
                     <input type="text" id="website" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="websiteNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="websiteNone"> none</label>
                 </div>
             </div>
 
@@ -332,10 +265,7 @@
                 <label for="beds">Number of beds</label>
                 <div class="form-row">
                     <input type="text" id="beds" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="bedsNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="bedsNone"> none</label>
                 </div>
             </div>
 
@@ -343,10 +273,7 @@
                 <label for="administrator">Administrator</label>
                 <div class="form-row">
                     <input type="text" id="administrator" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="administratorNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="administratorNone"> none</label>
                 </div>
             </div>
 
@@ -354,10 +281,7 @@
                 <label for="directorNursing">Director of Nursing</label>
                 <div class="form-row">
                     <input type="text" id="directorNursing" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="directorNursingNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="directorNursingNone"> none</label>
                 </div>
             </div>
 
@@ -365,10 +289,7 @@
                 <label for="businessEmail">Business email</label>
                 <div class="form-row">
                     <input type="text" id="businessEmail" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="businessEmailNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="businessEmailNone"> none</label>
                 </div>
             </div>
 
@@ -376,10 +297,7 @@
                 <label for="phone">Phone number</label>
                 <div class="form-row">
                     <input type="text" id="phone" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="phoneNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="phoneNone"> none</label>
                 </div>
             </div>
 
@@ -387,20 +305,12 @@
                 <label for="linkedin">LinkedIn profile</label>
                 <div class="form-row">
                     <input type="text" id="linkedin" autocomplete="off">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="linkedinNone">
-                        none
-                    </label>
+                    <label class="checkbox-label"><input type="checkbox" id="linkedinNone"> none</label>
                 </div>
             </div>
 
-            <button type="submit">Add Facility</button>
+            <button type="submit">+ Add Facility</button>
         </form>
-
-        <div id="btnGroup" class="button-group" style="display: none;">
-            <button id="btnSheets" class="btn-sheets">Send to Google Sheets</button>
-            <button id="btnDownload" class="btn-download">Download Excel</button>
-        </div>
 
         <div id="mensagem"></div>
     </div>
@@ -412,36 +322,28 @@
         let maxContatos = 1;
         let sheetConfig = localStorage.getItem('sheetUrl') || '';
 
-        const form = document.getElementById('formContato');
-        const btnDownload = document.getElementById('btnDownload');
-        const btnSheets = document.getElementById('btnSheets');
-        const btnGroup = document.getElementById('btnGroup');
-        const mensagemDiv = document.getElementById('mensagem');
-        const contadorSpan = document.getElementById('contador');
-        const maxContatosSpan = document.getElementById('maxContatos');
-        const ultimoContatoDiv = document.getElementById('ultimoContato');
-        const nomeUltimoSpan = document.getElementById('nomeUltimo');
+        if (sheetConfig) document.getElementById('sheetUrl').value = sheetConfig;
 
-        if (sheetConfig) {
-            document.getElementById('sheetUrl').value = sheetConfig;
-        }
+        const fields = ['facilityType', 'cityState', 'website', 'beds', 'administrator', 'directorNursing', 'businessEmail', 'phone', 'linkedin'];
 
-        function setMode(newMode) {
+        fields.forEach(field => {
+            document.getElementById(field + 'None').addEventListener('change', function () {
+                document.getElementById(field).disabled = this.checked;
+                if (this.checked) document.getElementById(field).value = '';
+            });
+        });
+
+        function setMode(newMode, btn) {
             mode = newMode;
             maxContatos = mode === 'test' ? 1 : 10;
-            maxContatosSpan.textContent = maxContatos;
-            
-            document.querySelectorAll('.mode-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            
+            document.getElementById('maxContatos').textContent = maxContatos;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
             mostrarMensagem(`Mode: ${mode.toUpperCase()} (${maxContatos} contact${maxContatos > 1 ? 's' : ''})`, 'info');
         }
 
         function toggleConfig() {
-            const section = document.getElementById('configSection');
-            section.classList.toggle('hidden');
+            document.getElementById('configSection').classList.toggle('hidden');
         }
 
         function saveConfig() {
@@ -456,22 +358,13 @@
             }
         }
 
-        const fields = ['facilityType', 'cityState', 'website', 'beds', 'administrator', 'directorNursing', 'businessEmail', 'phone', 'linkedin'];
-        fields.forEach(field => {
-            document.getElementById(field + 'None').addEventListener('change', function() {
-                document.getElementById(field).disabled = this.checked;
-                if (this.checked) document.getElementById(field).value = '';
-            });
-        });
-
-        function adicionarContato(e) {
-            if (e) e.preventDefault();
+        document.getElementById('formContato').addEventListener('submit', function (e) {
+            e.preventDefault();
 
             const facilityName = document.getElementById('facilityName').value.trim();
-            
             if (!facilityName) {
-                mostrarMensagem('Please fill in the facility name!', 'info');
-                return false;
+                mostrarMensagem('Please fill in the facility name!', 'aviso');
+                return;
             }
 
             const getData = (fieldId) => {
@@ -482,163 +375,113 @@
 
             contatos.push({
                 facilityName,
-                facilityType: getData('facilityType'),
-                cityState: getData('cityState'),
-                website: getData('website'),
-                beds: getData('beds'),
-                administrator: getData('administrator'),
+                facilityType:    getData('facilityType'),
+                cityState:       getData('cityState'),
+                website:         getData('website'),
+                beds:            getData('beds'),
+                administrator:   getData('administrator'),
                 directorNursing: getData('directorNursing'),
-                businessEmail: getData('businessEmail'),
-                phone: getData('phone'),
-                linkedin: getData('linkedin')
+                businessEmail:   getData('businessEmail'),
+                phone:           getData('phone'),
+                linkedin:        getData('linkedin')
             });
 
             contador++;
-            contadorSpan.textContent = contador;
+            document.getElementById('contador').textContent = contador;
+            document.getElementById('nomeUltimo').textContent = facilityName;
+            document.getElementById('ultimoContato').style.display = 'block';
 
-            nomeUltimoSpan.textContent = facilityName;
-            ultimoContatoDiv.style.display = 'block';
+            // Show export panel as soon as first lead is added
+            document.getElementById('exportPanel').classList.remove('hidden');
 
-            form.reset();
-            fields.forEach(field => {
-                document.getElementById(field).disabled = false;
-            });
-
+            this.reset();
+            fields.forEach(f => { document.getElementById(f).disabled = false; });
             document.getElementById('facilityName').focus();
 
-            mostrarMensagem(`${facilityName} added! (${contador}/${maxContatos})`, 'sucesso');
-
-            if (contador === maxContatos) {
-                btnGroup.style.display = 'grid';
-                form.classList.add('disabled');
-                form.querySelectorAll('input').forEach(el => el.disabled = true);
-                document.querySelector('button[type="submit"]').disabled = true;
-            }
-            
-            return false;
-        }
-
-        form.addEventListener('submit', adicionarContato);
-
-        btnSheets.addEventListener('click', async function() {
-            if (!sheetConfig) {
-                mostrarMensagem('Configure Google Sheets URL first!', 'aviso');
-                toggleConfig();
-                return;
-            }
-
-            try {
-                const match = sheetConfig.match(/\/d\/([a-zA-Z0-9-_]+)/);
-                if (!match) {
-                    mostrarMensagem('Invalid Google Sheets URL', 'erro');
-                    return;
-                }
-
-                const values = contatos.map(c => [
-                    c.facilityName,
-                    c.facilityType,
-                    c.cityState,
-                    c.website,
-                    c.beds,
-                    c.administrator,
-                    c.directorNursing,
-                    c.businessEmail,
-                    c.phone,
-                    c.linkedin
-                ]);
-
-                const csvContent = values.map(row => row.join('\t')).join('\n');
-                
-                await navigator.clipboard.writeText(csvContent);
-                
-                mostrarMensagem('Data copied! Open your Google Sheet and paste (Ctrl+V)', 'sucesso');
-                
-                window.open(sheetConfig, '_blank');
-                
-                resetForm();
-
-            } catch (error) {
-                console.error('Error:', error);
-                mostrarMensagem('Error. Download Excel instead.', 'erro');
+            if (contador >= maxContatos) {
+                // Lock form — session complete
+                document.getElementById('sessionLocked').classList.remove('hidden');
+                this.querySelectorAll('input, button').forEach(el => el.disabled = true);
+                mostrarMensagem(`Session complete! ${contador} facility(ies) captured. Export now.`, 'sucesso');
+            } else {
+                mostrarMensagem(`${facilityName} added! (${contador}/${maxContatos})`, 'sucesso');
             }
         });
 
-        btnDownload.addEventListener('click', function() {
+        function sendToSheets() {
+            if (contatos.length === 0) {
+                mostrarMensagem('No leads to export yet!', 'aviso');
+                return;
+            }
+
+            const headers = ['Facility name','Facility type','City & State','Website','Number of beds','Administrator','Director of Nursing','Business email','Phone number','LinkedIn profile'];
+            const rows = contatos.map(c => [
+                c.facilityName, c.facilityType, c.cityState, c.website,
+                c.beds, c.administrator, c.directorNursing,
+                c.businessEmail, c.phone, c.linkedin
+            ]);
+
+            const tsv = [headers, ...rows].map(r => r.join('\t')).join('\n');
+
+            navigator.clipboard.writeText(tsv).then(() => {
+                mostrarMensagem('✅ Copied! Open your Google Sheet and press Ctrl+V', 'sucesso');
+                if (sheetConfig) window.open(sheetConfig, '_blank');
+            }).catch(() => {
+                mostrarMensagem('Could not copy automatically. Try Download Excel instead.', 'erro');
+            });
+        }
+
+        function downloadExcel() {
+            if (contatos.length === 0) {
+                mostrarMensagem('No leads to export yet!', 'aviso');
+                return;
+            }
+
             const now = new Date();
-            const day = String(now.getDate()).padStart(2, '0');
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const year = now.getFullYear();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            const filename = `facilities_${day}-${month}-${year}_${hours}-${minutes}-${seconds}.xlsx`;
+            const pad = n => String(n).padStart(2, '0');
+            const filename = `facilities_${pad(now.getDate())}-${pad(now.getMonth()+1)}-${now.getFullYear()}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.xlsx`;
 
             const data = [
-                ['Facility name', 'Facility type', 'City & State', 'Website', 'Number of beds', 'Administrator', 'Director of Nursing', 'Business email', 'Phone number', 'LinkedIn profile']
+                ['Facility name','Facility type','City & State','Website','Number of beds','Administrator','Director of Nursing','Business email','Phone number','LinkedIn profile'],
+                ...contatos.map(c => [c.facilityName, c.facilityType, c.cityState, c.website, c.beds, c.administrator, c.directorNursing, c.businessEmail, c.phone, c.linkedin])
             ];
-
-            contatos.forEach(c => {
-                data.push([
-                    c.facilityName,
-                    c.facilityType,
-                    c.cityState,
-                    c.website,
-                    c.beds,
-                    c.administrator,
-                    c.directorNursing,
-                    c.businessEmail,
-                    c.phone,
-                    c.linkedin
-                ]);
-            });
 
             const wb = XLSX.utils.book_new();
             const ws = XLSX.utils.aoa_to_sheet(data);
-
-            ws['!cols'] = [
-                { wch: 25 },
-                { wch: 20 },
-                { wch: 20 },
-                { wch: 30 },
-                { wch: 15 },
-                { wch: 20 },
-                { wch: 20 },
-                { wch: 30 },
-                { wch: 15 },
-                { wch: 30 }
-            ];
+            ws['!cols'] = [25,20,20,30,15,20,20,30,15,30].map(wch => ({ wch }));
 
             XLSX.utils.book_append_sheet(wb, ws, 'Facilities');
             XLSX.writeFile(wb, filename);
 
-            mostrarMensagem('Excel downloaded!', 'sucesso');
-            resetForm();
-        });
+            mostrarMensagem('✅ Excel downloaded!', 'sucesso');
+        }
 
-        function resetForm() {
-            setTimeout(() => {
-                contatos = [];
-                contador = 0;
-                contadorSpan.textContent = '0';
-                btnGroup.style.display = 'none';
-                ultimoContatoDiv.style.display = 'none';
-                form.classList.remove('disabled');
-                form.querySelectorAll('input, button').forEach(el => el.disabled = false);
-                mensagemDiv.innerHTML = '';
-                document.getElementById('facilityName').focus();
-            }, 2000);
+        function newSession() {
+            if (contatos.length > 0 && !confirm('Start a new session? Make sure you exported your data first.')) return;
+
+            contatos = [];
+            contador = 0;
+            document.getElementById('contador').textContent = '0';
+            document.getElementById('exportPanel').classList.add('hidden');
+            document.getElementById('sessionLocked').classList.add('hidden');
+            document.getElementById('ultimoContato').style.display = 'none';
+
+            const form = document.getElementById('formContato');
+            form.reset();
+            form.querySelectorAll('input, button').forEach(el => el.disabled = false);
+            fields.forEach(f => { document.getElementById(f).disabled = false; });
+
+            document.getElementById('mensagem').innerHTML = '';
+            document.getElementById('facilityName').focus();
+
+            mostrarMensagem('New session started!', 'info');
         }
 
         function mostrarMensagem(texto, tipo) {
-            mensagemDiv.className = 'mensagem ' + tipo;
-            mensagemDiv.textContent = texto;
-            
-            if (tipo !== 'info') {
-                setTimeout(() => {
-                    mensagemDiv.innerHTML = '';
-                }, 5000);
-            }
+            const div = document.getElementById('mensagem');
+            div.className = 'mensagem ' + tipo;
+            div.textContent = texto;
+            if (tipo !== 'info') setTimeout(() => { div.innerHTML = ''; }, 5000);
         }
 
         document.getElementById('facilityName').focus();
